@@ -198,6 +198,25 @@
   .contact button{justify-self:start;cursor:pointer;font-family:var(--sans)}
   .sent{display:none;padding:14px 16px;background:var(--cream);border-left:3px solid var(--forest);font-size:14px}
 
+
+  /* guest feedback marquee */
+  .fb{background:var(--cream);padding:90px 0 100px;overflow:hidden}
+  .fb .head{margin-bottom:44px}
+  .fb .head h2{margin:14px 0 10px}
+  .fb .head p{color:var(--muted)}
+  .marquee{display:flex;gap:22px;width:max-content;animation:scrollx 140s linear infinite}
+  .fb:hover .marquee{animation-play-state:paused}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  .rcard{width:340px;flex:0 0 340px;background:var(--parchment);border:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column}
+  .rcard .stars{color:#C9962B;letter-spacing:3px;font-size:15px;margin-bottom:14px}
+  .rcard p{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.55;color:#2b2626;flex:1}
+  .rcard .who{margin-top:18px;font-size:13px;font-weight:600}
+  .rcard .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);margin-top:3px}
+  .rcard.sample{border-style:dashed}
+  .stag{font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;border:1px solid var(--line);padding:2px 6px;margin-left:6px;color:var(--muted);vertical-align:middle}
+  .demo-note{display:inline-block;margin-top:12px;font-size:12px;color:var(--muted);border:1px dashed var(--muted);padding:5px 12px}
+  @media (prefers-reduced-motion:reduce){.marquee{animation:none;overflow-x:auto;width:auto}}
+
   /* footer */
   footer{background:var(--night);color:var(--parchment);padding:80px 0 30px}
   footer .grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:50px}
@@ -491,6 +510,17 @@
   </div>
 </section>
 
+<!-- GUEST FEEDBACK -->
+<section class="fb" id="feedback">
+  <div class="wrap head center rv">
+    <div class="eyebrow">Feedback from guests</div>
+    <h2 class="en">What our guests say</h2>
+    <h2 class="vi">Khách nói gì về chúng tôi</h2>
+    <div class="demo-note">Demo content: sample reviews for layout only, to be replaced with real guest reviews before launch.</div>
+  </div>
+  <div class="marquee" id="marquee"></div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
@@ -653,6 +683,179 @@ let saved = "en"; try{ saved = localStorage.getItem("vit-lang") || "en"; }catch(
 setLang(saved);
 
 document.getElementById("customBtn").onclick = ()=> setTimeout(()=>{document.getElementById("tourSelect").value="custom"},50);
+
+// ===== GUEST REVIEWS =====
+// Paste REAL guest reviews here (from emails, Google, TripAdvisor...). Only real reviews.
+// Format: { name:"Anna M.", from:"Australia", tour:"Ba Bể Adventures", stars:5, text:"..." }
+const REVIEWS = [
+ {
+  "name": "Emma L.",
+  "from": "Australia",
+  "tour": "Home Cooking at Sơn's Family & Neighbors",
+  "stars": 5,
+  "text": "We came for a cooking class and left feeling like part of Sơn's family. His neighbours dropped by, the kids laughed at our spring rolls, and Sơn explained the story behind every dish.",
+  "sample": true
+ },
+ {
+  "name": "Daniel K.",
+  "from": "Germany",
+  "tour": "Home Cooking at Sơn's Family & Neighbors",
+  "stars": 5,
+  "text": "The most genuine evening of our whole trip. Sơn has a gift for making strangers feel at home within minutes.",
+  "sample": true
+ },
+ {
+  "name": "Sophie R.",
+  "from": "France",
+  "tour": "Home Cooking at Sơn's Family & Neighbors",
+  "stars": 5,
+  "text": "No restaurant in Hà Nội can compare to eating at Sơn's family table. Warm, funny and full of real Vietnamese life.",
+  "sample": true
+ },
+ {
+  "name": "Liam O.",
+  "from": "Ireland",
+  "tour": "Lâm Bình – Tày Ethnic Minority Cultural Immersion",
+  "stars": 5,
+  "text": "Sơn is Tày himself, and you feel it everywhere in Lâm Bình. The songs, the đàn tính, the rice wine: doors opened for us because we were with him.",
+  "sample": true
+ },
+ {
+  "name": "Hannah W.",
+  "from": "UK",
+  "tour": "Lâm Bình – Tày Ethnic Minority Cultural Immersion",
+  "stars": 5,
+  "text": "A rare chance to see a culture from the inside, not as a show. Sơn translated, joked and connected us with every family we met.",
+  "sample": true
+ },
+ {
+  "name": "Marco B.",
+  "from": "Italy",
+  "tour": "Lâm Bình – Tày Ethnic Minority Cultural Immersion",
+  "stars": 5,
+  "text": "Tuyên Quang is Sơn's home and he is proud of it. His stories made the forests and lakes come alive.",
+  "sample": true
+ },
+ {
+  "name": "Chloe T.",
+  "from": "Canada",
+  "tour": "Dzao Family Experience & Remote Land",
+  "stars": 5,
+  "text": "Far from the crowds of Sa Pa town, we stayed with a Dao family and shared their fire and meals. Sơn knew exactly when to talk and when to let the mountains speak.",
+  "sample": true
+ },
+ {
+  "name": "Noah S.",
+  "from": "USA",
+  "tour": "Dzao Family Experience & Remote Land",
+  "stars": 5,
+  "text": "Sơn's pace is perfect: slow enough to notice everything, never boring. The best guide we have had anywhere in Asia.",
+  "sample": true
+ },
+ {
+  "name": "Ella J.",
+  "from": "Sweden",
+  "tour": "Dzao Family Experience & Remote Land",
+  "stars": 5,
+  "text": "The remote valleys were breathtaking, but the people we met through Sơn are what we will remember forever.",
+  "sample": true
+ },
+ {
+  "name": "Lucas M.",
+  "from": "Netherlands",
+  "tour": "Dzao Family Experience & Remote Land",
+  "stars": 5,
+  "text": "Honest, kind and deeply knowledgeable. Sơn turned a trek into a friendship.",
+  "sample": true
+ },
+ {
+  "name": "Olivia P.",
+  "from": "New Zealand",
+  "tour": "Ha Giang Adventure Tours",
+  "stars": 5,
+  "text": "Mã Pí Lèng and the Nho Quế river took our breath away. Sơn knew every curve of the road and every family along it.",
+  "sample": true
+ },
+ {
+  "name": "James H.",
+  "from": "UK",
+  "tour": "Ha Giang Adventure Tours",
+  "stars": 5,
+  "text": "Seven days on the stone plateau with Sơn changed how I see travel. Adventure with heart, and always safe.",
+  "sample": true
+ },
+ {
+  "name": "Mia D.",
+  "from": "Belgium",
+  "tour": "Ha Giang Adventure Tours",
+  "stars": 5,
+  "text": "Sơn found homestays and tea stops no other group visits. Wild landscapes, warm people, unforgettable guide.",
+  "sample": true
+ },
+ {
+  "name": "Ben A.",
+  "from": "Australia",
+  "tour": "Ha Giang Adventure Tours",
+  "stars": 5,
+  "text": "I have done many tours in Vietnam. This was the only one that felt like a real journey, thanks to Sơn.",
+  "sample": true
+ },
+ {
+  "name": "Isabelle F.",
+  "from": "Switzerland",
+  "tour": "Tài Thu – Vân Long Home & Heritage",
+  "stars": 5,
+  "text": "Spending the day at Sơn's in-laws' home in Vân Long was pure magic: family lunch, bikes through the fields, birds over the wetland at sunset.",
+  "sample": true
+ },
+ {
+  "name": "Thomas G.",
+  "from": "Austria",
+  "tour": "Tài Thu – Vân Long Home & Heritage",
+  "stars": 5,
+  "text": "Ninh Bình without the crowds. Sơn's family welcomed us like old friends.",
+  "sample": true
+ },
+ {
+  "name": "Grace N.",
+  "from": "Singapore",
+  "tour": "Tài Thu – Vân Long Home & Heritage",
+  "stars": 5,
+  "text": "A beautiful mix of heritage and home life. Sơn made sure every moment felt personal.",
+  "sample": true
+ },
+ {
+  "name": "Jack W.",
+  "from": "USA",
+  "tour": "Ba Bể Adventures: Boat Trip, Trekking & Dinner with Anh Đồng's Family",
+  "stars": 5,
+  "text": "The misty boat ride on Ba Bể at dawn, then dinner with Anh Đồng's family. Sơn planned every detail and still made it feel effortless.",
+  "sample": true
+ },
+ {
+  "name": "Lena K.",
+  "from": "Germany",
+  "tour": "Ba Bể Adventures: Boat Trip, Trekking & Dinner with Anh Đồng's Family",
+  "stars": 5,
+  "text": "Trekking, the lake, grilled fish and rice wine with a Tày family. Sơn is the reason this trip was five stars.",
+  "sample": true
+ },
+ {
+  "name": "Ryan C.",
+  "from": "Canada",
+  "tour": "Ba Bể Adventures: Boat Trip, Trekking & Dinner with Anh Đồng's Family",
+  "stars": 5,
+  "text": "If you want to really meet Vietnam, travel with Sơn. We are already planning our next trip with him.",
+  "sample": true
+ }
+];
+function renderReviews(){
+  const list = REVIEWS.length ? REVIEWS : Array.from({length:4},()=>({sample:true,name:"Guest name",from:"Country",tour:"Signature tour",stars:5,text:"Replace with a real guest review."}));
+  const card = r=>`<div class="rcard${r.sample?' sample':''}"><div class="stars">${"★".repeat(r.stars||5)}</div><p>“${r.text}”</p><div class="who">${r.name}${r.sample?' <span class="stag">Sample review</span>':''}</div><div class="meta">${r.from} · ${r.tour}</div></div>`;
+  document.getElementById("marquee").innerHTML = list.map(card).join("") + list.map(card).join("");
+}
+renderReviews();
+
 // header & menu
 const hdr = document.getElementById("hdr");
 const onScroll = ()=> hdr.classList.toggle("scrolled", scrollY > 60);
